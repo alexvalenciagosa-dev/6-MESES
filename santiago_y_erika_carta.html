@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Santiago & Erika</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background: radial-gradient(circle at center, #ffb6c1, #8b0000);
+      background-image: url('https://images.unsplash.com/photo-1500530855697-b586d89ba3ee');
+      background-size: cover;
+      background-position: center;
+      color: white;
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      overflow: hidden;
+    }
+
+    h1 {
+      font-size: 3rem;
+      margin-bottom: 20px;
+      text-shadow: 0 0 15px rgba(255,255,255,0.7);
+      animation: fadeIn 3s ease forwards;
+    }
+
+    #text {
+      width: 80%;
+      max-width: 800px;
+      font-size: 1.2rem;
+      line-height: 1.8;
+      white-space: pre-wrap;
+      border-left: 2px solid rgba(255,255,255,0.8);
+      padding-left: 20px;
+      text-shadow: 0 0 5px rgba(255,255,255,0.6);
+    }
+
+    #end {
+      margin-top: 30px;
+      font-size: 1.5rem;
+      font-weight: bold;
+      opacity: 0;
+      animation: fadeInEnd 2s ease forwards;
+      animation-delay: 45s;
+    }
+
+    audio {
+      display: none;
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0; transform: translateY(-20px);}
+      to {opacity: 1; transform: translateY(0);}
+    }
+
+    @keyframes fadeInEnd {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+  </style>
+</head>
+<body>
+  <h1>Santiago & Erika</h1>
+  <div id="text"></div>
+  <div id="end">Feliz 6 meses, mi amor ❤️</div>
+
+  <audio id="music" controls autoplay loop>
+    <source src="https://dl.dropboxusercontent.com/scl/fi/4m7twj4r7mxy1c3f3o3tk/NoHayNadieMas-SebastianYatra.mp3?rlkey=xyz123" type="audio/mpeg">
+  </audio>
+
+  <script>
+    const carta = `Erika,
+
+Muchas gracias por llegar a mi vida. Gracias por ser esa mujer increíble que siempre está ahí para mí, que me apoya sin importar la distancia ni las circunstancias. Desde que llegaste, todo cambió. Le diste sentido a mis días, calma a mis pensamientos y una sonrisa constante a mi rostro. Eres, sin duda, una de las mejores cosas que me han pasado en la vida.
+
+Gracias por confiar en mí, por creer en nosotros y por mantener vivo este amor que nos une, aunque estemos lejos. Sé que no siempre es fácil, que hay momentos en los que la distancia pesa y las ganas de abrazarte se vuelven más fuertes que todo… pero aun así seguimos aquí, luchando juntos, amándonos a nuestra manera, con el corazón conectado incluso a miles de kilómetros.
+
+Eres una mujer hermosa, no solo por fuera, sino también por dentro. Tu forma de ser, tu ternura, tu manera de hablarme, de hacerme sentir querido y comprendido… todo eso me enamora más cada día. A veces pienso en todo lo que compartimos, en nuestras risas, en nuestras conversaciones, en cómo logras calmarme incluso sin tocarme, y me doy cuenta de que lo nuestro es algo único.
+
+Tú eres lo mejor que tengo y lo mejor que tendré. No hay nada ni nadie que pueda ocupar el lugar que tienes en mi vida. Eres mi razón para seguir, mi motivación, la persona que más quiero cuidar y proteger. No hay un solo día en el que no piense en ti o imagine cómo será el momento en que por fin pueda tenerte frente a mí, mirarte a los ojos y decirte en persona cuánto te amo.
+
+Como te lo he dicho constantemente, quiero una vida a tu lado. Quiero compartir mis días contigo, despertar y saber que estás ahí, reír contigo por tonterías, apoyarte en todo lo que sueñes y verte cumplir cada meta. Quiero hacerte feliz cada momento, cada segundo, porque tú mereces eso y mucho más. Prometo seguir cuidando de lo nuestro, seguir demostrándote con hechos lo importante que eres para mí y nunca dejar que la distancia apague lo que sentimos.
+
+Gracias por ser tú, por tu paciencia, por tu cariño, por cada palabra linda, por cada gesto, por cada “te amo” que me das con el alma. Eres mi amor, mi paz, mi sueño y mi futuro. No hay nada más bonito que amarte y saber que también me amas.
+
+Y cuando pienso en el futuro, solo puedo imaginarlo contigo. Sueño con el día en que ya no existan distancias ni despedidas, cuando despierte y te vea dormir a mi lado, cuando te abrace sin tener que mirar el reloj. Sueño con construir una vida juntos, con un hogar lleno de risas, tranquilidad y amor. Quiero viajar contigo, crear recuerdos, cumplir metas, y que el tiempo solo fortalezca lo nuestro. Me imagino una vida donde los “te extraño” se conviertan en “te tengo aquí”, y donde cada día sea una nueva oportunidad para amarte más.
+
+Te amo con todo mi corazón, y quiero que sepas que este medio año juntos es solo el comienzo de algo mucho más grande. Gracias por existir, por cruzarte en mi camino y por convertirte en mi persona favorita.
+
+Con todo mi amor,
+Alex 💖`;
+
+    let i = 0;
+    function typeWriter() {
+      if (i < carta.length) {
+        document.getElementById('text').innerHTML += carta.charAt(i);
+        i++;
+        setTimeout(typeWriter, 50);
+      }
+    }
+    window.onload = () => {
+      document.getElementById('music').play();
+      typeWriter();
+    };
+  </script>
+</body>
+</html>
